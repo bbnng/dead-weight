@@ -66,4 +66,3 @@ GPL-3.0-only, with an attribution term; see [LICENSE](LICENSE) and [NOTICE](NOTI
 
 Third-party components:
 - **Jolt Physics 5.7.0** (`third_party/JoltPhysics/`): MIT License ([third_party/JoltPhysics/LICENSE](third_party/JoltPhysics/LICENSE))
-- **BLSE plugin header** (`include/blse_api.h`): MIT License ([include/BLSE-LICENSE.txt](include/BLSE-LICENSE.txt))
