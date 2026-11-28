@@ -1,0 +1,30 @@
+#include <winver.h>
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     0, 8, 7, 0
+PRODUCTVERSION  0, 8, 7, 0
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+FILEFLAGS       0
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_DLL
+FILESUBTYPE     0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "Dead Weight\0"
+            VALUE "FileDescription",  "Dead Weight - Jolt Physics Ragdoll Engine for Vampire: The Masquerade - Bloodlines\0"
+            VALUE "FileVersion",      "0.8.7\0"
+            VALUE "InternalName",     "jolt_ragdolls\0"
+            VALUE "LegalCopyright",   "Copyright (c) 2026 bigbannng (GPL-3.0-only)\0"
+            VALUE "OriginalFilename", "jolt_ragdolls.dll\0"
+            VALUE "ProductName",      "Dead Weight\0"
+            VALUE "ProductVersion",   "0.8.7\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 0x04B0
+    END
+END

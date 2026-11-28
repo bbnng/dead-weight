@@ -14,11 +14,12 @@ if not exist "%JOLT_LIB%" (
 
 set "BLSE_INC=include"
 set "JOLT_INC=third_party\JoltPhysics"
-set "CXX=cl /nologo /std:c++17 /DNOMINMAX /DNDEBUG /DJPH_OBJECT_LAYER_BITS=16 /DJPH_USE_CPU_COMPUTE /W4 /wd4100 /wd4201 /EHsc /MT /O2 /arch:SSE2 /Zi /Isrc /I"%BLSE_INC%" /I"%JOLT_INC%" /Fobuild\obj\ /Fdbuild\obj\"
+set "CXX=cl /nologo /std:c++17 /DNOMINMAX /DNDEBUG /DJPH_OBJECT_LAYER_BITS=16 /DJPH_USE_CPU_COMPUTE /W4 /wd4100 /wd4201 /EHsc /MD /O2 /arch:SSE2 /Isrc /I"%BLSE_INC%" /I"%JOLT_INC%" /Fobuild\obj\ /Fdbuild\obj\"
 set "CORE=src\bsp_world.cpp src\client_props.cpp src\studio_ragdoll.cpp src\physics_world.cpp src\game_files.cpp src\static_props.cpp src\live_anim.cpp src\hit_rig.cpp"
 
 echo == jolt_ragdolls.dll
-%CXX% /MP /LD src\plugin_main.cpp src\game_knockback.cpp src\debug_draw.cpp %CORE% "%JOLT_LIB%" /Febuild\jolt_ragdolls.dll /link /OPT:REF /OPT:ICF /INCREMENTAL:NO /PDB:build\jolt_ragdolls.pdb /PDBALTPATH:jolt_ragdolls.pdb /IMPLIB:build\obj\jolt_ragdolls.lib || exit /b 1
+rc /nologo /fo build\obj\jolt_ragdolls.res src\jolt_ragdolls.rc || exit /b 1
+%CXX% /MP /LD src\plugin_main.cpp src\game_knockback.cpp src\debug_draw.cpp %CORE% build\obj\jolt_ragdolls.res "%JOLT_LIB%" /Febuild\jolt_ragdolls.dll /link /OPT:REF /OPT:ICF /INCREMENTAL:NO /RELEASE /IMPLIB:build\obj\jolt_ragdolls.lib || exit /b 1
 
 echo == offline_tests.exe
 %CXX% /MP tests\offline_tests.cpp %CORE% "%JOLT_LIB%" /Febuild\offline_tests.exe /link /OPT:REF /OPT:ICF /INCREMENTAL:NO || exit /b 1
@@ -40,7 +41,7 @@ for %%v in (18 2022) do for %%e in (Community Professional Enterprise BuildTools
 if not defined CMAKE where cmake >nul 2>&1 && set "CMAKE=cmake"
 if not defined CMAKE (echo error: cmake.exe not found & exit /b 1)
 "%CMAKE%" -S third_party\JoltPhysics\Build -B build\jolt-x86 -A Win32 ^
-  -DUSE_STATIC_MSVC_RUNTIME_LIBRARY=ON ^
+  -DUSE_STATIC_MSVC_RUNTIME_LIBRARY=OFF ^
   -DINTERPROCEDURAL_OPTIMIZATION=OFF ^
   -DFLOATING_POINT_EXCEPTIONS_ENABLED=OFF ^
   -DCPP_EXCEPTIONS_ENABLED=ON ^

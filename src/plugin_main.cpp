@@ -27,7 +27,7 @@
 
 BLSE_PLUGIN_INFO(
     "jolt_ragdolls",
-    "0.8.6",
+    "0.8.7",
     "bigbannng",
     "Dead Weight - Jolt Physics NPC ragdolls, active death collapse, airborne reactions, knockback get-ups, hit physics, body dragging, smart corpse persistence, and NPC bumping",
     "0.7.2",
@@ -48,7 +48,7 @@ constexpr char kTopicCorpseHit[] = "jolt_ragdolls.corpse_hit";
 constexpr char kTopicBump[] = "jolt_ragdolls.bump";
 constexpr char kTopicCorpsePos[] = "jolt_ragdolls.corpse_pos";
 constexpr char kSaveKeyCleanup[] = "jolt_ragdolls.cleanup";
-constexpr char kVersion[] = "0.8.6";
+constexpr char kVersion[] = "0.8.7";
 
 // World -> screen: the player swung or fired (BLSE_MSG_ATTACK only exists where the world is).
 struct PlayerAttackMsg {

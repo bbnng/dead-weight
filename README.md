@@ -23,6 +23,7 @@ Vanilla Bloodlines relies on early 2004 physics ragdolls and pre-baked death cli
 
 - *Vampire: The Masquerade - Bloodlines* with the Unofficial Patch (Basic or Plus)
 - Bloodlines Script Extender (BLSE) 0.7.2 or newer
+- Microsoft Visual C++ 2015–2022 Redistributable (x86)
 
 ## Installing
 

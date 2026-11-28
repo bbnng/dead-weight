@@ -1,4 +1,4 @@
-Dead Weight 0.8.6
+Dead Weight 0.8.7
 =================
 
 Jolt Physics ragdoll and active-physics engine for Vampire: The Masquerade - Bloodlines,
@@ -9,6 +9,7 @@ REQUIREMENTS
 ------------
 - Vampire: The Masquerade - Bloodlines with the Unofficial Patch (Basic or Plus)
 - Bloodlines Script Extender (BLSE) 0.7.2 or newer
+- Microsoft Visual C++ 2015-2022 Redistributable (x86)
 
 
 INSTALLATION
